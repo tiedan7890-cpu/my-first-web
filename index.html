@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cyber Beggar - Official International Relations</title>
+    <title>B-Tools & Cyber Diplomat - Official Hub</title>
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-LMLTZFDC1C"></script>
     <script>
@@ -16,12 +16,16 @@
         :root {
             --bg-color: #0b0f19;
             --card-bg: #111827;
+            --sub-card-bg: #161f33;
             --text-main: #f3f4f6;
             --text-sub: #9ca3af;
             --accent: #eab308;
+            --accent-hover: #facc15;
+            --blue-glow: #38bdf8;
+            --green-safe: #34d399;
             --border: #1f2937;
         }
-        * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             background-color: var(--bg-color);
@@ -30,93 +34,244 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
-            padding: 20px;
-            text-align: center;
+            padding: 30px 16px;
+            line-height: 1.6;
+        }
+        .container {
+            width: 100%;
+            max-width: 680px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
         }
         .card {
-            width: 100%;
-            max-width: 550px;
             background: var(--card-bg);
             border: 1px solid var(--border);
             border-radius: 20px;
-            padding: 40px 25px;
+            padding: 32px 24px;
             box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+            text-align: center;
         }
-        .flag { font-size: 3rem; margin-bottom: 15px; }
-        h1 { font-size: 1.8rem; color: #facc15; margin-bottom: 10px; }
-        .desc { color: var(--text-sub); font-size: 0.95rem; line-height: 1.6; margin-bottom: 30px; }
-        
-        .interactive-box {
-            background: rgba(15, 23, 42, 0.8);
-            border: 1px dashed var(--border);
-            border-radius: 14px;
-            padding: 20px;
-            margin-bottom: 25px;
-            cursor: pointer;
-            transition: transform 0.1s;
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
         }
-        .interactive-box:active { transform: scale(0.97); }
-        .coin-num { color: #facc15; font-weight: bold; font-size: 1.2rem; margin-top: 5px; }
+        .section-sub {
+            font-size: 0.85rem;
+            color: var(--text-sub);
+            margin-bottom: 20px;
+        }
 
-        .btn {
+        /* 模块 1: 顶部赛博幽默人设 + 投币打赏 */
+        .flag { font-size: 2.8rem; margin-bottom: 12px; }
+        h1 { font-size: 1.75rem; color: var(--accent-hover); margin-bottom: 10px; }
+        .desc { color: var(--text-sub); font-size: 0.95rem; margin-bottom: 22px; }
+        .interactive-box {
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px dashed #374151;
+            border-radius: 14px;
+            padding: 18px;
+            margin-bottom: 20px;
+            cursor: pointer;
+            transition: transform 0.1s, border-color 0.2s;
+            user-select: none;
+        }
+        .interactive-box:hover { border-color: var(--accent); }
+        .interactive-box:active { transform: scale(0.97); }
+        .coin-num { color: var(--accent-hover); font-weight: bold; font-size: 1.15rem; margin-top: 4px; }
+        .btn-gold {
             display: block;
             width: 100%;
             background: linear-gradient(135deg, #eab308, #ca8a04);
             color: #000;
-            font-size: 1.1rem;
-            font-weight: bold;
+            font-size: 1.05rem;
+            font-weight: 800;
             text-decoration: none;
-            padding: 16px 0;
+            padding: 15px 0;
             border-radius: 12px;
-            box-shadow: 0 8px 20px rgba(234, 179, 8, 0.3);
-            transition: transform 0.2s;
+            box-shadow: 0 8px 20px rgba(234, 179, 8, 0.25);
+            transition: transform 0.2s, box-shadow 0.2s;
         }
-        .btn:hover { transform: translateY(-2px); }
-        footer { margin-top: 20px; font-size: 0.75rem; color: var(--text-sub); }
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(234, 179, 8, 0.4);
+        }
+
+        /* 通用双列网格 (用于插件货架 & 联盟赞助墙) */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            text-align: left;
+        }
+        @media (max-width: 560px) {
+            .grid-2 { grid-template-columns: 1fr; }
+        }
+        .item-box {
+            background: var(--sub-card-bg);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: border-color 0.2s, transform 0.2s;
+        }
+        .item-box:hover {
+            border-color: #374151;
+            transform: translateY(-2px);
+        }
+        .badge {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            width: fit-content;
+        }
+        .badge-local { background: rgba(52, 211, 153, 0.15); color: var(--green-safe); }
+        .badge-sponsor { background: rgba(56, 189, 248, 0.15); color: var(--blue-glow); }
+        .badge-ad { background: rgba(234, 179, 8, 0.15); color: var(--accent-hover); }
+
+        .item-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 6px;
+        }
+        .item-desc {
+            font-size: 0.85rem;
+            color: var(--text-sub);
+            margin-bottom: 16px;
+            flex-grow: 1;
+        }
+        .btn-sub {
+            display: block;
+            text-align: center;
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+        .btn-sub:hover { opacity: 0.9; }
+        .btn-review {
+            background: #1f2937;
+            color: #9ca3af;
+            border: 1px solid #374151;
+            cursor: default;
+        }
+        .btn-pcloud {
+            background: linear-gradient(135deg, #0284c7, #0369a1);
+            color: #fff;
+        }
+        .btn-ad-slot {
+            background: transparent;
+            color: var(--accent-hover);
+            border: 1px dashed var(--accent);
+        }
+
+        /* 模块 4: 英文隐私政策 (商店审核专用) */
+        .privacy-box {
+            text-align: left;
+            font-size: 0.82rem;
+            color: var(--text-sub);
+        }
+        .privacy-box h3 {
+            color: var(--text-main);
+            font-size: 0.95rem;
+            margin: 12px 0 4px 0;
+        }
+        .privacy-box p {
+            margin-bottom: 8px;
+        }
+        .privacy-box ul {
+            padding-left: 18px;
+            margin-bottom: 8px;
+        }
+        .privacy-box li {
+            margin-bottom: 4px;
+        }
+
+        footer {
+            margin-top: 10px;
+            font-size: 0.78rem;
+            color: var(--text-sub);
+            text-align: center;
+        }
     </style>
 </head>
 <body>
-    <div class="card">
-        <div class="flag">🇨🇳 🤝 🌍</div>
-        <h1>International Cyber Begging</h1>
-        <p class="desc">
-            "I have zero technical skills, but I possess immense diplomatic aspirations."<br>
-            Please kindly donate $1 to sponsor my daily coffee and officially upgrade international relations.
-        </p>
+    <div class="container">
+        <!-- ① 顶部：赛博幽默人设 + $1 投币打赏 -->
+        <div class="card">
+            <div class="flag">🇨🇳 🤝 🌍</div>
+            <h1>International Cyber Begging</h1>
+            <p class="desc">
+                "I have zero technical skills, but I possess immense diplomatic aspirations."<br>
+                Please kindly donate $1 to sponsor my daily coffee and officially upgrade international relations.
+            </p >
 
-        <div class="interactive-box" onclick="clickBowl()">
-            <div style="font-size: 2rem;">🪙🪙</div>
-            <div style="font-size: 0.85rem; color: #818cf8; margin-top: 5px;">Click to drop a virtual coin</div>
-            <div class="coin-num"><span id="count">0</span> Honorary Coins Received</div>
+            <div class="interactive-box" onclick="clickBowl()">
+                <div style="font-size: 2rem;">🪙🪙</div>
+                <div style="font-size: 0.85rem; color: #818cf8; margin-top: 4px;">Click to drop a virtual coin (Free Merit +1)</div>
+                <div class="coin-num"><span id="count">0</span> Honorary Coins Received</div>
+            </div>
+
+            <a href=" " target="_blank" rel="noopener noreferrer" class="btn-gold">
+                ☕ Send $1 & Represent Global Peace
+            </a >
         </div>
 
-        <a href="https://tiedan6.gumroad.com/l/ankfzu" target="_blank" class="btn">
-            Send $1 & Represent Global Peace
-        </a>
-    </div>
-    <footer>
-        <p>100% Transparent · Zero Scams · Guaranteed Digital Satisfaction</p>
-    </footer>
+        <!-- ② 中间：B-Tools 双插件展示货架 -->
+        <div class="card">
+            <div class="section-title">🛠️ B-Tools Browser Extensions</div>
+            <div class="section-sub">100% Local Processing · Zero Cloud Uploads · Completely Free</div>
 
-    <script>
-        let c = 0;
-        function clickBowl() {
-            c++;
-            document.getElementById('count').innerText = c;
-            try {
-                const ctx = new (window.AudioContext || window.webkitAudioContext)();
-                const osc = ctx.createOscillator();
-                const g = ctx.createGain();
-                osc.type = 'sine';
-                osc.frequency.setValueAtTime(1500, ctx.currentTime);
-                osc.frequency.exponentialRampToValueAtTime(2500, ctx.currentTime + 0.08);
-                g.gain.setValueAtTime(0.4, ctx.currentTime);
-                g.gain.linearRampToValueAtTime(0.01, ctx.currentTime + 0.12);
-                osc.connect(g); g.connect(ctx.destination);
-                osc.start(); osc.stop(ctx.currentTime + 0.12);
-            } catch(e) {}
-        }
-    </script>
-</body>
-</html>
+            <div class="grid-2">
+                <!-- 插件 1: Save Image As -->
+                <div class="item-box">
+                    <div>
+                        <span class="badge badge-local">🔒 100% Local · Privacy First</span>
+                        <div class="item-title">Save Image As (Batch Converter)</div>
+                        <div class="item-desc">
+                            Convert WebP, AVIF, PNG, and JPG images locally right inside your browser. Fast batch export with zero server uploads.
+                        </div>
+                    </div>
+                    <a href="#privacy-policy" class="btn-sub btn-review">⏳ Store Review in Progress</a >
+                </div>
+
+                <!-- 插件 2: LocalSnap -->
+                <div class="item-box">
+                    <div>
+                        <span class="badge badge-local">🔒 100% Local · Offline Ready</span>
+                        <div class="item-title">LocalSnap (Full-Page Capture)</div>
+                        <div class="item-desc">
+                            Capture scrolling full-page screenshots cleanly and privately on your own device without tracking or cloud storage.
+                        </div>
+                    </div>
+                    <a href="#privacy-policy" class="btn-sub btn-review">⏳ Store Review in Progress</a >
+                </div>
+            </div>
+        </div>
+
+        <!-- ③ 下方：站长自用安全空间与商业招租墙 -->
+        <div class="card">
+            <div class="section-title">🛡️ Recommended Vault & Sponsor Wall</div>
+            <div class="section-sub">Trusted tools used by the Cyber Diplomat & open partner slots</div>
+
+            <div class="grid-2">
+                <!-- 联盟卡片: pCloud -->
+                <div class="item-box">
+                    <div>
+                        <span class="badge badge-sponsor">🇨🇭 Swiss Privacy · Partner</span>
+                        <div class="item-title">pCloud Encrypted Storage</div>
+                        <div class="item-desc">

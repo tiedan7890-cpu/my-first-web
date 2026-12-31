@@ -4,8 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>B-Tools & Cyber Diplomat - Official Hub</title>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-LMLTZFDC1C"></script>
+    <script async src="https://googletagmanager.com"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
@@ -67,8 +66,6 @@
             color: var(--text-sub);
             margin-bottom: 20px;
         }
-
-        /* 模块 1: 顶部赛博幽默人设 + 投币打赏 */
         .flag { font-size: 2.8rem; margin-bottom: 12px; }
         h1 { font-size: 1.75rem; color: var(--accent-hover); margin-bottom: 10px; }
         .desc { color: var(--text-sub); font-size: 0.95rem; margin-bottom: 22px; }
@@ -102,8 +99,6 @@
             transform: translateY(-2px);
             box-shadow: 0 12px 24px rgba(234, 179, 8, 0.4);
         }
-
-        /* 通用双列网格 (用于插件货架 & 联盟赞助墙) */
         .grid-2 {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -139,7 +134,6 @@
         .badge-local { background: rgba(52, 211, 153, 0.15); color: var(--green-safe); }
         .badge-sponsor { background: rgba(56, 189, 248, 0.15); color: var(--blue-glow); }
         .badge-ad { background: rgba(234, 179, 8, 0.15); color: var(--accent-hover); }
-
         .item-title {
             font-size: 1.05rem;
             font-weight: 700;
@@ -178,8 +172,6 @@
             color: var(--accent-hover);
             border: 1px dashed var(--accent);
         }
-
-        /* 模块 4: 英文隐私政策 (商店审核专用) */
         .privacy-box {
             text-align: left;
             font-size: 0.82rem;
@@ -190,17 +182,9 @@
             font-size: 0.95rem;
             margin: 12px 0 4px 0;
         }
-        .privacy-box p {
-            margin-bottom: 8px;
-        }
-        .privacy-box ul {
-            padding-left: 18px;
-            margin-bottom: 8px;
-        }
-        .privacy-box li {
-            margin-bottom: 4px;
-        }
-
+        .privacy-box p { margin-bottom: 8px; }
+        .privacy-box ul { padding-left: 18px; margin-bottom: 8px; }
+        .privacy-box li { margin-bottom: 4px; }
         footer {
             margin-top: 10px;
             font-size: 0.78rem;
@@ -211,7 +195,6 @@
 </head>
 <body>
     <div class="container">
-        <!-- ① 顶部：赛博幽默人设 + $1 投币打赏 -->
         <div class="card">
             <div class="flag">🇨🇳 🤝 🌍</div>
             <h1>International Cyber Begging</h1>
@@ -219,25 +202,20 @@
                 "I have zero technical skills, but I possess immense diplomatic aspirations."<br>
                 Please kindly donate $1 to sponsor my daily coffee and officially upgrade international relations.
             </p >
-
             <div class="interactive-box" onclick="clickBowl()">
                 <div style="font-size: 2rem;">🪙🪙</div>
                 <div style="font-size: 0.85rem; color: #818cf8; margin-top: 4px;">Click to drop a virtual coin (Free Merit +1)</div>
                 <div class="coin-num"><span id="count">0</span> Honorary Coins Received</div>
             </div>
-
             <a href=" " target="_blank" rel="noopener noreferrer" class="btn-gold">
-                ☕ Send $1 & Represent Global Peace
+                ☕ Send $1 &amp; Represent Global Peace
             </a >
         </div>
 
-        <!-- ② 中间：B-Tools 双插件展示货架 -->
         <div class="card">
             <div class="section-title">🛠️ B-Tools Browser Extensions</div>
             <div class="section-sub">100% Local Processing · Zero Cloud Uploads · Completely Free</div>
-
             <div class="grid-2">
-                <!-- 插件 1: Save Image As -->
                 <div class="item-box">
                     <div>
                         <span class="badge badge-local">🔒 100% Local · Privacy First</span>
@@ -248,8 +226,6 @@
                     </div>
                     <a href="#privacy-policy" class="btn-sub btn-review">⏳ Store Review in Progress</a >
                 </div>
-
-                <!-- 插件 2: LocalSnap -->
                 <div class="item-box">
                     <div>
                         <span class="badge badge-local">🔒 100% Local · Offline Ready</span>
@@ -263,15 +239,19 @@
             </div>
         </div>
 
-        <!-- ③ 下方：站长自用安全空间与商业招租墙 -->
         <div class="card">
-            <div class="section-title">🛡️ Recommended Vault & Sponsor Wall</div>
-            <div class="section-sub">Trusted tools used by the Cyber Diplomat & open partner slots</div>
-
+            <div class="section-title">🛡️ Recommended Vault &amp; Sponsor Wall</div>
+            <div class="section-sub">Trusted tools used by the Cyber Diplomat &amp; open partner slots</div>
             <div class="grid-2">
-                <!-- 联盟卡片: pCloud -->
                 <div class="item-box">
                     <div>
                         <span class="badge badge-sponsor">🇨🇭 Swiss Privacy · Partner</span>
                         <div class="item-title">pCloud Encrypted Storage</div>
                         <div class="item-desc">
+                            Need secure off-device backup for your converted images and screenshots? Get up to 10GB free or lifetime Swiss cloud storage.
+                        </div>
+                    </div>
+                    <a href="https://partner.pcloud.com/r/160502" target="_blank" rel="noopener noreferrer" class="btn-sub btn-pcloud">
+                        🚀 Claim Free Safe Space →
+                    </a >
+                </div>
